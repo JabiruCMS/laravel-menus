@@ -411,7 +411,7 @@ class MenuBuilder implements Countable
     {
         $uri = !is_null($this->prefixUrl) ? $this->prefixUrl . $url : $url;
 
-        return $uri == '/' ? '/' : ltrim(rtrim($uri, '/'), '/');
+        return $uri == '/' ? '/' : ltrim(rtrim((string) $uri, '/'), '/');
     }
 
     /**
