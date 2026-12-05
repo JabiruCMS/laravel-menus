@@ -62,6 +62,20 @@ class MenuItem implements ArrayableContract
     protected $hideWhen;
 
     /**
+     * Fillable properties (see $fillable), declared as dynamic properties are deprecated since PHP 8.2.
+     * Unset ones stay null, as __get() returned before.
+     */
+    public $url;
+    public $route;
+    public $title;
+    public $name;
+    public $icon;
+    public $parent;
+    public $attributes;
+    public $active;
+    public $order;
+
+    /**
      * Constructor.
      *
      * @param array $properties
