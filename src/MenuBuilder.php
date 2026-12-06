@@ -530,12 +530,12 @@ class MenuBuilder implements Countable
             return $this->renderView($presenter);
         }
 
-        if ($this->hasStyle($presenter)) {
-            $this->setPresenterFromStyle($presenter);
-        }
-
-        if (!is_null($presenter) && !$this->hasStyle($presenter)) {
-            $this->setPresenter($presenter);
+        if (!is_null($presenter)) {
+            if ($this->hasStyle($presenter)) {
+                $this->setPresenterFromStyle($presenter);
+            } else {
+                $this->setPresenter($presenter);
+            }
         }
 
         return $this->renderMenu();
